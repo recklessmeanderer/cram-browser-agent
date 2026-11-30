@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CRAM Local Browser Agent",
+  "version": "0.1.0",
+  "description": "Local AI sidebar agent (Ask, permissioned Act form/workflow assistant, and Save to Second Brain) compatible with CRAM-LLM and Bonsai on port 8082.",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Open CRAM Browser Agent"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  }
+}

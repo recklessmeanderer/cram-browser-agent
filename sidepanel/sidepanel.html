@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CRAM Browser Agent</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <strong id="model-name">CRAM / Bonsai Agent</strong>
+      <span class="status-pill" id="server-status">Checking...</span>
+    </div>
+    <div class="controls-row">
+      <label for="mode-select">Mode:</label>
+      <select id="mode-select">
+        <option value="ask" selected>Ask (Read Page)</option>
+        <option value="act">Act (Preview &amp; Run)</option>
+      </select>
+      <button type="button" id="save-sb-btn" title="Save active page to Second Brain">Save to SB</button>
+      <button type="button" id="clear-btn">Clear</button>
+    </div>
+    <div class="endpoint-row">
+      <label for="endpoint-input" class="visually-hidden">API Base URL</label>
+      <input type="text" id="endpoint-input" value="http://127.0.0.1:8082" aria-label="Local Server URL">
+      <button type="button" id="refresh-btn">Check</button>
+    </div>
+  </header>
+
+  <main id="messages" aria-live="polite"></main>
+
+  <footer>
+    <form id="chat-form">
+      <label for="chat-input" class="visually-hidden">Instruction or question</label>
+      <textarea id="chat-input" placeholder="Ask about this page, or switch to Act mode to propose form actions..."></textarea>
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
